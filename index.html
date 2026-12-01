@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>31 Days of English, Reflection & Holiday Magic ✨</title>
+    <style>
+        /* ============================================
+           CSS RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a1628;
+            --primary-blue: #1a2a4a;
+            --gold: #ffd700;
+            --gold-dark: #b8960c;
+            --red: #c41e3a;
+            --red-light: #e8425a;
+            --green: #2d5a27;
+            --green-light: #3d7a37;
+            --snow-white: #f0f8ff;
+            --cream: #fff8e7;
+            --text-light: #e8e8e8;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(180deg, var(--primary-dark) 0%, #0d1f3c 50%, #1a2a4a 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ============================================
+           SNOWFALL ANIMATION
+           ============================================ */
+        .snowfall {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            animation: fall linear infinite;
+            opacity: 0.8;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* ============================================
+           HEADER STYLES
+           ============================================ */
+        .header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-size: clamp(1.5rem, 4vw, 2.8rem);
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.4), 0 2px 4px var(--shadow);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        .header h1 .emoji {
+            font-size: 1.2em;
+        }
+
+        .subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            color: var(--cream);
+            opacity: 0.85;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        /* ============================================
+           MOTIVATIONAL QUOTE
+           ============================================ */
+        .quote-container {
+            max-width: 700px;
+            margin: 0 auto 20px;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(196, 30, 58, 0.1));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        .quote-text {
+            font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+            color: var(--cream);
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .quote-author {
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        /* ============================================
+           MODE TOGGLE & CONTROLS
+           ============================================ */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .mode-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .mode-toggle label {
+            font-size: 0.9rem;
+            color: var(--cream);
+            cursor: pointer;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            cursor: pointer;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary-blue);
+            border-radius: 26px;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .toggle-slider:before {
+            content: '';
+            position: absolute;
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 2px;
+            background: var(--gold);
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background: var(--green);
+        }
+
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+
+        .btn-export {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--red), var(--red-light));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        .btn-export:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.5);
+        }
+
+        /* ============================================
+           PROGRESS BAR
+           ============================================ */
+        .progress-container {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .progress-label {
+            color: var(--cream);
+        }
+
+        .progress-count {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--green), var(--gold));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* ============================================
+           CALENDAR GRID
+           ============================================ */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (min-width: 768px) {
+            .calendar-grid {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 18px;
+                padding: 30px;
+            }
+        }
+
+        /* ============================================
+           DOOR STYLES
+           ============================================ */
+        .door {
+            position: relative;
+            aspect-ratio: 1;
+            perspective: 800px;
+            cursor: pointer;
+        }
+
+        .door-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            transition: transform 0.6s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .door-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #1e3a5f, #0d2240);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 4px 15px var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .door-front::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 215, 0, 0.05), transparent 60%);
+            pointer-events: none;
+        }
+
+        .door:not(.locked):not(.completed):hover .door-front {
+            border-color: var(--gold);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2), 0 4px 15px var(--shadow);
+            transform: scale(1.05);
+        }
+
+        .door-number {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+        .door-icon {
+            font-size: 1.5rem;
+            margin-top: 5px;
+            z-index: 2;
+        }
+
+        .door-label {
+            font-size: 0.65rem;
+            color: var(--cream);
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: center;
+            padding: 0 5px;
+            z-index: 2;
+        }
+
+        /* Locked door styles */
+        .door.locked .door-front {
+            background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+            border-color: rgba(100, 100, 100, 0.3);
+            cursor: not-allowed;
+        }
+
+        .door.locked .door-number {
+            color: #555;
+        }
+
+        .door.locked .door-icon {
+            opacity: 0.5;
+        }
+
+        .lock-icon {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            font-size: 1rem;
+            opacity: 0.6;
+        }
+
+        /* Completed door styles */
+        .door.completed .door-front {
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3), 0 0 30px rgba(255, 215, 0, 0.1);
+            background: linear-gradient(145deg, #1a3a2a, #0d2a1a);
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.3), 0 0 30px rgba(255, 215, 0, 0.1); }
+            50% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.2); }
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--primary-dark);
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+        }
+
+        /* ============================================
+           MODAL STYLES
+           ============================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: linear-gradient(145deg, #1a2a4a, #0d1f3c);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 650px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.1);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            color: var(--cream);
+            cursor: pointer;
+            transition: color 0.3s;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--gold);
+        }
+
+        .modal-day {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--red), var(--red-light));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .modal-title {
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            color: var(--gold);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .modal-instructions {
+            font-size: 1rem;
+            color: var(--cream);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .modal-textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 1rem;
+            font-family: inherit;
+            line-height: 1.6;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .modal-textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+        }
+
+        .modal-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+            font-style: italic;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-save {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            box-shadow: 0 4px 15px rgba(45, 90, 39, 0.3);
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45, 90, 39, 0.5);
+        }
+
+        .save-confirmation {
+            color: var(--gold);
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .save-confirmation.visible {
+            opacity: 1;
+        }
+
+        .word-count {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 5px;
+        }
+
+        /* ============================================
+           DECORATIVE ELEMENTS
+           ============================================ */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer .hearts {
+            color: var(--red);
+            font-size: 1.1em;
+        }
+
+        /* ============================================
+           SCROLLBAR STYLING
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 215, 0, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 215, 0, 0.5);
+        }
+
+        /* ============================================
+           RESPONSIVE ADJUSTMENTS
+           ============================================ */
+        @media (max-width: 480px) {
+            .calendar-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 10px;
+                padding: 10px;
+            }
+
+            .modal {
+                padding: 20px;
+                border-radius: 15px;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .header {
+                padding: 25px 15px 15px;
+            }
+        }
+
+        /* ============================================
+           NOTIFICATION TOAST
+           ============================================ */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            z-index: 3000;
+            transition: transform 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ============================================
+           TEACHER MODE BADGE
+           ============================================ */
+        .mode-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mode-badge.teacher {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+
+        .mode-badge.student {
+            background: rgba(45, 90, 39, 0.2);
+            color: var(--green-light);
+            border: 1px solid var(--green-light);
+        }
+
+        /* ============================================
+           STUDENT NAME INPUT
+           ============================================ */
+        .student-name-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 8px 16px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .student-name-container label {
+            font-size: 0.85rem;
+            color: var(--cream);
+            white-space: nowrap;
+        }
+
+        .student-name-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 12px;
+            padding: 6px 12px;
+            color: var(--gold);
+            font-size: 0.9rem;
+            font-family: inherit;
+            width: 150px;
+            transition: border-color 0.3s;
+        }
+
+        .student-name-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.15);
+        }
+
+        .student-name-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+            font-style: italic;
+        }
+
+        /* ============================================
+           PRINT / PDF STYLES
+           ============================================ */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printArea, #printArea * {
+                visibility: visible;
+            }
+            #printArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Stars background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Snowfall container -->
+    <div class="snowfall" id="snowfall"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>
+            <span class="emoji">🎄</span> 31 Days of English, Reflection & Holiday Magic <span class="emoji">✨</span>
+        </h1>
+        <p class="subtitle">Your personal Advent journal for learning, reflecting, and growing</p>
+
+        <!-- Motivational Quote -->
+        <div class="quote-container">
+            <p class="quote-text" id="quoteText">"The best time to plant a tree was 20 years ago. The second best time is now."</p>
+            <p class="quote-author" id="quoteAuthor">— Chinese Proverb</p>
+        </div>
+    </header>
+
+    <!-- Controls -->
+    <div class="controls">
+        <div class="student-name-container">
+            <label for="studentName">✏️ Name:</label>
+            <input type="text" class="student-name-input" id="studentName" placeholder="Your name..." maxlength="50">
+        </div>
+        <div class="mode-toggle">
+            <label for="modeSwitch">👨‍🎓 Student</label>
+            <div class="toggle-switch">
+                <input type="checkbox" id="modeSwitch">
+                <span class="toggle-slider"></span>
+            </div>
+            <label for="modeSwitch">👩‍🏫 Teacher</label>
+            <span class="mode-badge student" id="modeBadge">Student Mode</span>
+        </div>
+        <button class="btn-export" id="btnExport" title="Export all your answers as a PDF file">
+            📄 Export My Advent Journal (PDF)
+        </button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-info">
+            <span class="progress-label">📊 Your Progress</span>
+            <span class="progress-count" id="progressCount">Completed: 0 / 31</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <!-- Calendar Grid -->
+    <div class="calendar-grid" id="calendarGrid"></div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <span class="modal-day" id="modalDay">Day 1</span>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="modal-instructions" id="modalInstructions"></div>
+            <textarea class="modal-textarea" id="modalTextarea" placeholder="Write your reflection here... Take your time, there are no wrong answers. ✍️"></textarea>
+            <div class="word-count" id="wordCount">0 words</div>
+            <div class="modal-actions">
+                <button class="btn-save" id="btnSave">💾 Save My Response</button>
+                <span class="save-confirmation" id="saveConfirmation">✅ Saved successfully!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Journal exported successfully! 📄</div>
+
+    <!-- Hidden Print Area for PDF Export -->
+    <div id="printArea" style="display:none;"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with <span class="hearts">❤️</span> for English learners everywhere</p>
+        <p style="margin-top: 5px;">🎅 Happy Holidays & Happy Learning! 🎅</p>
+    </footer>
+
+    <script>
+        /* ============================================
+           TASK DATA - All 31 activities
+           ============================================ */
+        const TASKS = [
+            {
+                day: 1,
+                title: "Three Words for 2026",
+                icon: "📝",
+                instructions: "Describe your 2026 in three words. Why did you choose these words? Think about the moments, feelings, and changes that defined your year. Write at least 3-5 sentences explaining each word."
+            },
+            {
+                day: 2,
+                title: "Your Happiest Moment",
+                icon: "😊",
+                instructions: "What was your happiest moment of the year? Tell the story. Where were you? Who was with you? What made it so special? Use descriptive language to bring the memory to life."
+            },
+            {
+                day: 3,
+                title: "My 2026 Playlist",
+                icon: "🎵",
+                instructions: "Create a playlist called \"My 2026\". Choose 3 songs and explain why each one represents something important about your year. What memories or emotions does each song connect to?"
+            },
+            {
+                day: 4,
+                title: "English from Social Media",
+                icon: "📱",
+                instructions: "Watch a TikTok or Reel in English. Write down one new word, phrase, or slang expression you hear. Explain what it means and create your own sentence using it. This is real-world English learning!"
+            },
+            {
+                day: 5,
+                title: "2026: The Movie",
+                icon: "🎬",
+                instructions: "If 2026 were a movie, what would its title be? Describe the plot. What genre would it be? Who would be the main character? What would the climax be? Let your imagination run wild!"
+            },
+            {
+                day: 6,
+                title: "Letter to January You",
+                icon: "💌",
+                instructions: "Write a short letter to your January 2026 self. What would you tell them? What advice would you give? What would you want them to know about the year ahead? Use letter format (Dear..., Love...)."
+            },
+            {
+                day: 7,
+                title: "The Challenge That Made You Stronger",
+                icon: "💪",
+                instructions: "What challenge made you stronger this year? Describe the situation, how you felt, what you did to overcome it, and what you learned about yourself in the process."
+            },
+            {
+                day: 8,
+                title: "A Photo Story",
+                icon: "📸",
+                instructions: "Choose a photo from 2026 (in your mind or find one) and tell the story behind it. When was it taken? What was happening? Why is this photo meaningful to you? Describe it as if someone can't see it."
+            },
+            {
+                day: 9,
+                title: "Your Year in Emojis",
+                icon: "🎭",
+                instructions: "Describe your year using only emojis (choose 5-10 emojis that represent your year). Then explain each one — what does each emoji represent in your story? This is a fun way to practice creative writing!"
+            },
+            {
+                day: 10,
+                title: "Random Book Connection",
+                icon: "📖",
+                instructions: "Open any English book (or article online), choose a random page and sentence. Write it down, then explain why it connects to your year. Sometimes the universe sends us messages through words!"
+            },
+            {
+                day: 11,
+                title: "Proud Habit",
+                icon: "🏆",
+                instructions: "What habit are you proud of building this year? How did you start it? What challenges did you face? How has it changed your daily life? Celebrate your consistency!"
+            },
+            {
+                day: 12,
+                title: "Your 2026 Inspiration",
+                icon: "⭐",
+                instructions: "Who inspired you in 2026 and why? It could be a famous person, a teacher, a friend, or a family member. What did they do? How did they influence your thoughts or actions?"
+            },
+            {
+                day: 13,
+                title: "Santa's Non-Material Gift",
+                icon: "🎅",
+                instructions: "Imagine Santa can bring you one non-material gift (something you can't touch or hold). What would it be? Why is it important to you? How would your life change with this gift?"
+            },
+            {
+                day: 14,
+                title: "Gaming in English",
+                icon: "🎮",
+                instructions: "Watch a gaming video in English (YouTube, Twitch, etc.) and describe what happened. What game was it? What did the player do? What new English words or expressions did you hear? Summarize the video in your own words."
+            },
+            {
+                day: 15,
+                title: "Your 2026 Character",
+                icon: "🦸",
+                instructions: "Create a character who represents your 2026. Give them a name, describe their appearance, personality, superpower, and weakness. How does this character reflect who you were this year?"
+            },
+            {
+                day: 16,
+                title: "A Place That Mattered",
+                icon: "📍",
+                instructions: "What place became important to you this year? It could be a city, a room, a park, a café, or an online space. Describe it using your senses — what did you see, hear, smell, feel there?"
+            },
+            {
+                day: 17,
+                title: "AI Song About Your Year",
+                icon: "🤖",
+                instructions: "Generate a song about your 2026 using AI (like Suno, Udio, or any AI music tool). Then describe it: What genre is it? What are the lyrics about? How does it make you feel? Share the experience!"
+            },
+            {
+                day: 18,
+                title: "Small Moment, Big Meaning",
+                icon: "✨",
+                instructions: "Describe one small moment from 2026 that deserves more appreciation. It could be a quiet morning, a smile from a stranger, or a perfect cup of tea. Why does this tiny moment matter so much?"
+            },
+            {
+                day: 19,
+                title: "2026 Time Capsule",
+                icon: "📦",
+                instructions: "What would you put into a 2026 time capsule? Choose 5 items (objects, photos, songs, letters, etc.) and explain why each one deserves to be preserved. What would future you want to remember?"
+            },
+            {
+                day: 20,
+                title: "Positive Comment Challenge",
+                icon: "💬",
+                instructions: "Leave a positive comment in English under a video (YouTube, TikTok, Instagram) and describe the experience. What video was it? What did you write? How did it feel to spread kindness online?"
+            },
+            {
+                day: 21,
+                title: "Your Year as a Color",
+                icon: "🎨",
+                instructions: "If your year were a color, what would it be? Why? Describe the shade, the feeling it gives you, and what moments in your year match this color. Use vivid, descriptive language."
+            },
+            {
+                day: 22,
+                title: "Christmas Wish for the World",
+                icon: "🌍",
+                instructions: "Write your Christmas wish for the world. If you could change one thing for everyone, what would it be? Why is this important? How would the world be different? Write from the heart."
+            },
+            {
+                day: 23,
+                title: "Fear You Overcame",
+                icon: "🦁",
+                instructions: "What fear did you overcome in 2026? It could be a fear of speaking English, a social fear, or something else. Describe how you faced it, what helped you, and how you feel now."
+            },
+            {
+                day: 24,
+                title: "Life's Gift to You",
+                icon: "🎁",
+                instructions: "What gift did life give you this year? It doesn't have to be a physical object — it could be a person, an opportunity, a lesson, or a feeling. Describe this gift and why you're grateful for it."
+            },
+            {
+                day: 25,
+                title: "Warm Heart Moments",
+                icon: "❤️",
+                instructions: "What made your heart feel warm in 2026? Describe the moment(s) that gave you goosebumps, tears of joy, or a deep sense of peace. Who was involved? What happened?"
+            },
+            {
+                day: 26,
+                title: "Learning from Mistakes",
+                icon: "📚",
+                instructions: "Choose one mistake from 2026 and explain what it taught you. Don't be hard on yourself — mistakes are teachers. What happened? What would you do differently? What wisdom did you gain?"
+            },
+            {
+                day: 27,
+                title: "Meeting Future You",
+                icon: "🔮",
+                instructions: "Imagine meeting yourself five years from now. What would you ask? Write at least 5 questions you'd want to ask your future self. What do you hope they would answer?"
+            },
+            {
+                day: 28,
+                title: "Dream Video Game",
+                icon: "🕹️",
+                instructions: "Create your dream video game based on 2026. What's the title? What's the genre? Who's the main character? What's the mission? What levels would there be? Make it creative and fun!"
+            },
+            {
+                day: 29,
+                title: "What to Leave Behind",
+                icon: "🍃",
+                instructions: "What do you want to leave behind in 2026? It could be a bad habit, a negative thought pattern, a fear, or a situation. Why do you want to let it go? How will life be better without it?"
+            },
+            {
+                day: 30,
+                title: "Your Year as Weather",
+                icon: "🌤️",
+                instructions: "Describe your year as a weather forecast. Were there storms? Sunny days? Fog? Rainbows? Use weather metaphors to tell the story of your 2026. Be creative and descriptive!"
+            },
+            {
+                day: 31,
+                title: "Midnight Reflection",
+                icon: "🌙",
+                instructions: "Midnight Reflection. Complete each sentence thoughtfully:\n\n• This year taught me...\n• I am proud that...\n• I want more...\n• I want less...\n• My word for 2027 is...\n• Dear Future Me,...\n\nTake your time. This is your moment to reflect deeply."
+            }
+        ];
+
+        /* ============================================
+           MOTIVATIONAL QUOTES (rotating)
+           ============================================ */
+        const QUOTES = [
+            { text: "The best time to plant a tree was 20 years ago. The second best time is now.", author: "Chinese Proverb" },
+            { text: "A journey of a thousand miles begins with a single step.", author: "Lao Tzu" },
+            { text: "You are never too old to set another goal or to dream a new dream.", author: "C.S. Lewis" },
+            { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+            { text: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius" },
+            { text: "Learning is a treasure that will follow its owner everywhere.", author: "Chinese Proverb" },
+            { text: "The future belongs to those who believe in the beauty of their dreams.", author: "Eleanor Roosevelt" },
+            { text: "Every day may not be good, but there is something good in every day.", author: "Alice Morse Earle" }
+        ];
+
+        /* ============================================
+           APPLICATION STATE
+           ============================================ */
+        let currentDay = null;
+        let isTeacherMode = false;
+
+        /* ============================================
+           INITIALIZATION
+           ============================================ */
+        document.addEventListener('DOMContentLoaded', () => {
+            createStars();
+            createSnowfall();
+            setRandomQuote();
+            loadModePreference();
+            loadStudentName();
+            renderCalendar();
+            updateProgress();
+            setupEventListeners();
+        });
+
+        /* ============================================
+           STUDENT NAME PERSISTENCE
+           ============================================ */
+        function loadStudentName() {
+            const savedName = localStorage.getItem('advent_student_name');
+            if (savedName) {
+                document.getElementById('studentName').value = savedName;
+            }
+        }
+
+        function saveStudentName(name) {
+            localStorage.setItem('advent_student_name', name);
+        }
+
+        /* ============================================
+           STARS BACKGROUND
+           ============================================ */
+        function createStars() {
+            const container = document.getElementById('stars');
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (2 + Math.random() * 3) + 's';
+                container.appendChild(star);
+            }
+        }
+
+        /* ============================================
+           SNOWFALL EFFECT
+           ============================================ */
+        function createSnowfall() {
+            const container = document.getElementById('snowfall');
+            const snowflakes = ['❄', '❅', '❆', '•', '◦'];
+
+            for (let i = 0; i < 50; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+                flake.style.left = Math.random() * 100 + '%';
+                flake.style.fontSize = (0.5 + Math.random() * 1) + 'em';
+                flake.style.animationDuration = (5 + Math.random() * 10) + 's';
+                flake.style.animationDelay = Math.random() * 10 + 's';
+                flake.style.opacity = 0.3 + Math.random() * 0.7;
+                container.appendChild(flake);
+            }
+        }
+
+        /* ============================================
+           RANDOM QUOTE
+           ============================================ */
+        function setRandomQuote() {
+            const quote = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+            document.getElementById('quoteText').textContent = `"${quote.text}"`;
+            document.getElementById('quoteAuthor').textContent = `— ${quote.author}`;
+        }
+
+        /* ============================================
+           MODE MANAGEMENT (Teacher/Student)
+           ============================================ */
+        function loadModePreference() {
+            const saved = localStorage.getItem('advent_mode');
+            if (saved === 'teacher') {
+                isTeacherMode = true;
+                document.getElementById('modeSwitch').checked = true;
+                updateModeBadge();
+            }
+        }
+
+        function toggleMode() {
+            isTeacherMode = document.getElementById('modeSwitch').checked;
+            localStorage.setItem('advent_mode', isTeacherMode ? 'teacher' : 'student');
+            updateModeBadge();
+            renderCalendar();
+        }
+
+        function updateModeBadge() {
+            const badge = document.getElementById('modeBadge');
+            if (isTeacherMode) {
+                badge.textContent = 'Teacher Mode';
+                badge.className = 'mode-badge teacher';
+            } else {
+                badge.textContent = 'Student Mode';
+                badge.className = 'mode-badge student';
+            }
+        }
+
+        /* ============================================
+           DATE-BASED LOCKING LOGIC
+           ============================================ */
+        function isDoorUnlocked(day) {
+            // Teacher mode: all doors unlocked
+            if (isTeacherMode) return true;
+
+            const now = new Date();
+            const month = now.getMonth(); // 0-indexed (11 = December)
+
+            // If current month is December, lock future dates
+            if (month === 11) {
+                const today = now.getDate();
+                return day <= today;
+            }
+
+            // Not December: all doors unlocked for testing
+            return true;
+        }
+
+        /* ============================================
+           RENDER CALENDAR GRID
+           ============================================ */
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+
+            TASKS.forEach(task => {
+                const door = document.createElement('div');
+                door.className = 'door';
+                const unlocked = isDoorUnlocked(task.day);
+                const completed = hasSavedResponse(task.day);
+
+                if (!unlocked) door.classList.add('locked');
+                if (completed) door.classList.add('completed');
+
+                door.innerHTML = `
+                    <div class="door-inner">
+                        <div class="door-front">
+                            ${completed ? '<div class="checkmark">✓</div>' : ''}
+                            <span class="door-number">${task.day}</span>
+                            <span class="door-icon">${task.icon}</span>
+                            <span class="door-label">${task.title}</span>
+                            ${!unlocked ? '<span class="lock-icon">🔒</span>' : ''}
+                        </div>
+                    </div>
+                `;
+
+                // Click handler
+                door.addEventListener('click', () => {
+                    if (!unlocked) {
+                        showToast('🔒 This door is locked! Come back on December ' + task.day + '.');
+                        return;
+                    }
+                    openModal(task.day);
+                });
+
+                grid.appendChild(door);
+            });
+        }
+
+        /* ============================================
+           LOCAL STORAGE HELPERS
+           ============================================ */
+        function saveResponse(day, text) {
+            localStorage.setItem(`advent_day_${day}`, text);
+        }
+
+        function loadResponse(day) {
+            return localStorage.getItem(`advent_day_${day}`) || '';
+        }
+
+        function hasSavedResponse(day) {
+            const response = localStorage.getItem(`advent_day_${day}`);
+            return response !== null && response.trim().length > 0;
+        }
+
+        /* ============================================
+           MODAL MANAGEMENT
+           ============================================ */
+        function openModal(day) {
+            currentDay = day;
+            const task = TASKS.find(t => t.day === day);
+            if (!task) return;
+
+            document.getElementById('modalDay').textContent = `Day ${day}`;
+            document.getElementById('modalTitle').textContent = task.title;
+            document.getElementById('modalInstructions').textContent = task.instructions;
+
+            // Load saved response
+            const saved = loadResponse(day);
+            document.getElementById('modalTextarea').value = saved;
+
+            // Update word count
+            updateWordCount(saved);
+
+            // Hide save confirmation
+            document.getElementById('saveConfirmation').classList.remove('visible');
+
+            // Show modal
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Focus textarea after animation
+            setTimeout(() => {
+                document.getElementById('modalTextarea').focus();
+            }, 400);
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+            currentDay = null;
+        }
+
+        function saveCurrentResponse() {
+            if (currentDay === null) return;
+
+            const text = document.getElementById('modalTextarea').value;
+            saveResponse(currentDay, text);
+
+            // Show confirmation
+            const confirmation = document.getElementById('saveConfirmation');
+            confirmation.classList.add('visible');
+            setTimeout(() => {
+                confirmation.classList.remove('visible');
+            }, 3000);
+
+            // Update calendar and progress
+            renderCalendar();
+            updateProgress();
+
+            // Show toast
+            showToast('✅ Your response for Day ' + currentDay + ' has been saved!');
+        }
+
+        /* ============================================
+           PROGRESS TRACKING
+           ============================================ */
+        function updateProgress() {
+            let completed = 0;
+            for (let i = 1; i <= 31; i++) {
+                if (hasSavedResponse(i)) completed++;
+            }
+
+            const percentage = (completed / 31) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressCount').textContent = `Completed: ${completed} / 31`;
+        }
+
+        /* ============================================
+           WORD COUNT
+           ============================================ */
+        function updateWordCount(text) {
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            document.getElementById('wordCount').textContent = `${words} word${words !== 1 ? 's' : ''}`;
+        }
+
+        /* ============================================
+           EXPORT JOURNAL
+           ============================================ */
+        function exportJournal() {
+            const studentName = document.getElementById('studentName').value.trim() || 'Anonymous Student';
+            const completed = countCompleted();
+            const percentage = Math.round((completed / 31) * 100);
+            const exportDate = new Date().toLocaleDateString('en-US', { 
+                year: 'numeric', month: 'long', day: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+
+            // Build PDF content as HTML
+            let htmlContent = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advent Journal - ${studentName}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 18mm;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #1a1a2e;
+            line-height: 1.6;
+            background: white;
+            padding: 0;
+        }
+        .pdf-header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 3px solid #c41e3a;
+            margin-bottom: 30px;
+        }
+        .pdf-header h1 {
+            font-size: 24pt;
+            color: #c41e3a;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        .pdf-header .subtitle {
+            font-size: 12pt;
+            color: #2d5a27;
+            font-style: italic;
+        }
+        .pdf-header .decorative-line {
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            margin: 15px auto;
+        }
+        .student-info {
+            background: #f8f4e8;
+            border: 1px solid #e8d5a0;
+            border-radius: 8px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .student-info .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .student-info .info-label {
+            font-weight: bold;
+            color: #1a2a4a;
+            font-size: 10pt;
+        }
+        .student-info .info-value {
+            color: #333;
+            font-size: 10pt;
+        }
+        .progress-section {
+            background: linear-gradient(135deg, #1a2a4a, #0d1f3c);
+            color: white;
+            padding: 18px 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .progress-section .progress-text {
+            font-size: 11pt;
+        }
+        .progress-section .progress-percentage {
+            font-size: 22pt;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        .progress-bar-pdf {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        .progress-bar-pdf .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2d5a27, #ffd700);
+            border-radius: 4px;
+        }
+        .day-entry {
+            page-break-inside: avoid;
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .day-header {
+            background: linear-gradient(135deg, #c41e3a, #e8425a);
+            color: white;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .day-number {
+            background: rgba(255,255,255,0.2);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 9pt;
+            font-weight: bold;
+        }
+        .day-title {
+            font-size: 12pt;
+            font-weight: bold;
+        }
+        .day-body {
+            padding: 15px 18px;
+        }
+        .day-task {
+            font-size: 9pt;
+            color: #555;
+            font-style: italic;
+            padding: 10px 15px;
+            background: #f9f9f9;
+            border-left: 3px solid #ffd700;
+            border-radius: 0 4px 4px 0;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .day-response {
+            font-size: 10.5pt;
+            color: #1a1a2e;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .day-response::before {
+            content: '✍️ My Response:';
+            display: block;
+            font-weight: bold;
+            color: #2d5a27;
+            margin-bottom: 8px;
+            font-size: 10pt;
+        }
+        .pdf-footer {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 2px solid #c41e3a;
+            margin-top: 40px;
+            color: #666;
+            font-size: 9pt;
+        }
+        .pdf-footer .motivation {
+            font-style: italic;
+            color: #2d5a27;
+            font-size: 11pt;
+            margin-bottom: 10px;
+        }
+        .no-entries {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+            font-size: 12pt;
+        }
+        @media print {
+            body { padding: 0; }
+            .day-entry { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="pdf-header">
+        <h1>🎄 31 Days of English, Reflection & Holiday Magic ✨</h1>
+        <div class="decorative-line"></div>
+        <p class="subtitle">Personal Advent Journal</p>
+    </div>
+
+    <div class="student-info">
+        <div class="info-item">
+            <span class="info-label">📛 Student Name:</span>
+            <span class="info-value">${studentName}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">📅 Completion Date:</span>
+            <span class="info-value">${exportDate}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">✅ Tasks Completed:</span>
+            <span class="info-value">${completed} out of 31</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">📊 Progress:</span>
+            <span class="info-value">${percentage}%</span>
+        </div>
+    </div>
+
+    <div class="progress-section">
+        <div style="flex:1;">
+            <div class="progress-text">Overall Progress</div>
+            <div class="progress-bar-pdf">
+                <div class="fill" style="width: ${percentage}%;"></div>
+            </div>
+        </div>
+        <div class="progress-percentage">${percentage}%</div>
+    </div>
+`;
+
+            // Add all completed entries
+            let hasContent = false;
+            TASKS.forEach(task => {
+                const response = loadResponse(task.day);
+                if (response && response.trim()) {
+                    hasContent = true;
+                    // Escape HTML in user responses
+                    const escapedResponse = response
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;');
+                    const escapedInstructions = task.instructions
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/\n/g, '<br>');
+
+                    htmlContent += `
+    <div class="day-entry">
+        <div class="day-header">
+            <span class="day-number">Day ${task.day}</span>
+            <span class="day-title">${task.icon} ${task.title}</span>
+        </div>
+        <div class="day-body">
+            <div class="day-task">${escapedInstructions}</div>
+            <div class="day-response">${escapedResponse}</div>
+        </div>
+    </div>`;
+                }
+            });
+
+            if (!hasContent) {
+                htmlContent += '<div class="no-entries">No responses saved yet. Start writing your reflections!</div>';
+            }
+
+            // Add footer
+            htmlContent += `
+    <div class="pdf-footer">
+        <p class="motivation">🌟 Keep learning, keep reflecting, keep growing! 🌟</p>
+        <p>Generated on ${exportDate} | 31 Days of English, Reflection & Holiday Magic</p>
+    </div>
+</body>
+</html>`;
+
+            // Open new window and print to PDF
+            const printWindow = window.open('', '_blank');
+            if (printWindow) {
+                printWindow.document.write(htmlContent);
+                printWindow.document.close();
+                // Wait for content to load then trigger print
+                printWindow.onload = function() {
+                    setTimeout(() => {
+                        printWindow.print();
+                    }, 500);
+                };
+                showToast('📄 PDF export ready! Choose "Save as PDF" in the print dialog.');
+            } else {
+                // Fallback: if popup blocked, use the hidden print area approach
+                const printArea = document.getElementById('printArea');
+                printArea.style.display = 'block';
+                printArea.innerHTML = htmlContent;
+                setTimeout(() => {
+                    window.print();
+                    printArea.style.display = 'none';
+                    printArea.innerHTML = '';
+                }, 300);
+                showToast('📄 PDF export ready! Choose "Save as PDF" in the print dialog.');
+            }
+        }
+
+        function countCompleted() {
+            let count = 0;
+            for (let i = 1; i <= 31; i++) {
+                if (hasSavedResponse(i)) count++;
+            }
+            return count;
+        }
+
+        /* ============================================
+           TOAST NOTIFICATION
+           ============================================ */
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        /* ============================================
+           EVENT LISTENERS
+           ============================================ */
+        function setupEventListeners() {
+            // Student name - save on input
+            document.getElementById('studentName').addEventListener('input', (e) => {
+                saveStudentName(e.target.value);
+            });
+
+            // Mode toggle
+            document.getElementById('modeSwitch').addEventListener('change', toggleMode);
+
+            // Export button
+            document.getElementById('btnExport').addEventListener('click', exportJournal);
+
+            // Modal close
+            document.getElementById('modalClose').addEventListener('click', closeModal);
+            document.getElementById('modalOverlay').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('modalOverlay')) {
+                    closeModal();
+                }
+            });
+
+            // Save button
+            document.getElementById('btnSave').addEventListener('click', saveCurrentResponse);
+
+            // Word count update
+            document.getElementById('modalTextarea').addEventListener('input', (e) => {
+                updateWordCount(e.target.value);
+            });
+
+            // Keyboard: Escape to close modal
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+                // Ctrl+S to save when modal is open
+                if (e.ctrlKey && e.key === 's' && currentDay !== null) {
+                    e.preventDefault();
+                    saveCurrentResponse();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
