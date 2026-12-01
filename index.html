@@ -735,6 +735,66 @@
             color: var(--green-light);
             border: 1px solid var(--green-light);
         }
+
+        /* ============================================
+           STUDENT NAME INPUT
+           ============================================ */
+        .student-name-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 8px 16px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .student-name-container label {
+            font-size: 0.85rem;
+            color: var(--cream);
+            white-space: nowrap;
+        }
+
+        .student-name-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 12px;
+            padding: 6px 12px;
+            color: var(--gold);
+            font-size: 0.9rem;
+            font-family: inherit;
+            width: 150px;
+            transition: border-color 0.3s;
+        }
+
+        .student-name-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.15);
+        }
+
+        .student-name-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+            font-style: italic;
+        }
+
+        /* ============================================
+           PRINT / PDF STYLES
+           ============================================ */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printArea, #printArea * {
+                visibility: visible;
+            }
+            #printArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -761,6 +821,10 @@
 
     <!-- Controls -->
     <div class="controls">
+        <div class="student-name-container">
+            <label for="studentName">✏️ Name:</label>
+            <input type="text" class="student-name-input" id="studentName" placeholder="Your name..." maxlength="50">
+        </div>
         <div class="mode-toggle">
             <label for="modeSwitch">👨‍🎓 Student</label>
             <div class="toggle-switch">
@@ -770,8 +834,8 @@
             <label for="modeSwitch">👩‍🏫 Teacher</label>
             <span class="mode-badge student" id="modeBadge">Student Mode</span>
         </div>
-        <button class="btn-export" id="btnExport" title="Export all your answers as a text file">
-            📥 Export My Advent Journal
+        <button class="btn-export" id="btnExport" title="Export all your answers as a PDF file">
+            📄 Export My Advent Journal (PDF)
         </button>
     </div>
 
@@ -807,6 +871,9 @@
 
     <!-- Toast Notification -->
     <div class="toast" id="toast">Journal exported successfully! 📄</div>
+
+    <!-- Hidden Print Area for PDF Export -->
+    <div id="printArea" style="display:none;"></div>
 
     <!-- Footer -->
     <footer class="footer">
@@ -1035,10 +1102,25 @@
             createSnowfall();
             setRandomQuote();
             loadModePreference();
+            loadStudentName();
             renderCalendar();
             updateProgress();
             setupEventListeners();
         });
+
+        /* ============================================
+           STUDENT NAME PERSISTENCE
+           ============================================ */
+        function loadStudentName() {
+            const savedName = localStorage.getItem('advent_student_name');
+            if (savedName) {
+                document.getElementById('studentName').value = savedName;
+            }
+        }
+
+        function saveStudentName(name) {
+            localStorage.setItem('advent_student_name', name);
+        }
 
         /* ============================================
            STARS BACKGROUND
@@ -1277,48 +1359,303 @@
            EXPORT JOURNAL
            ============================================ */
         function exportJournal() {
-            let content = '';
-            content += '═══════════════════════════════════════════════════════\n';
-            content += '   🎄 31 DAYS OF ENGLISH, REFLECTION & HOLIDAY MAGIC ✨\n';
-            content += '              My Personal Advent Journal\n';
-            content += '═══════════════════════════════════════════════════════\n\n';
-            content += `Exported on: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}\n`;
-            content += `Total completed: ${countCompleted()} / 31\n\n`;
+            const studentName = document.getElementById('studentName').value.trim() || 'Anonymous Student';
+            const completed = countCompleted();
+            const percentage = Math.round((completed / 31) * 100);
+            const exportDate = new Date().toLocaleDateString('en-US', { 
+                year: 'numeric', month: 'long', day: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
 
+            // Build PDF content as HTML
+            let htmlContent = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advent Journal - ${studentName}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 18mm;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #1a1a2e;
+            line-height: 1.6;
+            background: white;
+            padding: 0;
+        }
+        .pdf-header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 3px solid #c41e3a;
+            margin-bottom: 30px;
+        }
+        .pdf-header h1 {
+            font-size: 24pt;
+            color: #c41e3a;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        .pdf-header .subtitle {
+            font-size: 12pt;
+            color: #2d5a27;
+            font-style: italic;
+        }
+        .pdf-header .decorative-line {
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            margin: 15px auto;
+        }
+        .student-info {
+            background: #f8f4e8;
+            border: 1px solid #e8d5a0;
+            border-radius: 8px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .student-info .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .student-info .info-label {
+            font-weight: bold;
+            color: #1a2a4a;
+            font-size: 10pt;
+        }
+        .student-info .info-value {
+            color: #333;
+            font-size: 10pt;
+        }
+        .progress-section {
+            background: linear-gradient(135deg, #1a2a4a, #0d1f3c);
+            color: white;
+            padding: 18px 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .progress-section .progress-text {
+            font-size: 11pt;
+        }
+        .progress-section .progress-percentage {
+            font-size: 22pt;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        .progress-bar-pdf {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        .progress-bar-pdf .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2d5a27, #ffd700);
+            border-radius: 4px;
+        }
+        .day-entry {
+            page-break-inside: avoid;
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .day-header {
+            background: linear-gradient(135deg, #c41e3a, #e8425a);
+            color: white;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .day-number {
+            background: rgba(255,255,255,0.2);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 9pt;
+            font-weight: bold;
+        }
+        .day-title {
+            font-size: 12pt;
+            font-weight: bold;
+        }
+        .day-body {
+            padding: 15px 18px;
+        }
+        .day-task {
+            font-size: 9pt;
+            color: #555;
+            font-style: italic;
+            padding: 10px 15px;
+            background: #f9f9f9;
+            border-left: 3px solid #ffd700;
+            border-radius: 0 4px 4px 0;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .day-response {
+            font-size: 10.5pt;
+            color: #1a1a2e;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .day-response::before {
+            content: '✍️ My Response:';
+            display: block;
+            font-weight: bold;
+            color: #2d5a27;
+            margin-bottom: 8px;
+            font-size: 10pt;
+        }
+        .pdf-footer {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 2px solid #c41e3a;
+            margin-top: 40px;
+            color: #666;
+            font-size: 9pt;
+        }
+        .pdf-footer .motivation {
+            font-style: italic;
+            color: #2d5a27;
+            font-size: 11pt;
+            margin-bottom: 10px;
+        }
+        .no-entries {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+            font-size: 12pt;
+        }
+        @media print {
+            body { padding: 0; }
+            .day-entry { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="pdf-header">
+        <h1>🎄 31 Days of English, Reflection & Holiday Magic ✨</h1>
+        <div class="decorative-line"></div>
+        <p class="subtitle">Personal Advent Journal</p>
+    </div>
+
+    <div class="student-info">
+        <div class="info-item">
+            <span class="info-label">📛 Student Name:</span>
+            <span class="info-value">${studentName}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">📅 Completion Date:</span>
+            <span class="info-value">${exportDate}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">✅ Tasks Completed:</span>
+            <span class="info-value">${completed} out of 31</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">📊 Progress:</span>
+            <span class="info-value">${percentage}%</span>
+        </div>
+    </div>
+
+    <div class="progress-section">
+        <div style="flex:1;">
+            <div class="progress-text">Overall Progress</div>
+            <div class="progress-bar-pdf">
+                <div class="fill" style="width: ${percentage}%;"></div>
+            </div>
+        </div>
+        <div class="progress-percentage">${percentage}%</div>
+    </div>
+`;
+
+            // Add all completed entries
             let hasContent = false;
-
             TASKS.forEach(task => {
                 const response = loadResponse(task.day);
                 if (response && response.trim()) {
                     hasContent = true;
-                    content += '───────────────────────────────────────────────────────\n';
-                    content += `📅 DAY ${task.day}: ${task.title}\n`;
-                    content += '───────────────────────────────────────────────────────\n';
-                    content += `Task: ${task.instructions}\n\n`;
-                    content += `My Response:\n${response}\n\n`;
+                    // Escape HTML in user responses
+                    const escapedResponse = response
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;');
+                    const escapedInstructions = task.instructions
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/\n/g, '<br>');
+
+                    htmlContent += `
+    <div class="day-entry">
+        <div class="day-header">
+            <span class="day-number">Day ${task.day}</span>
+            <span class="day-title">${task.icon} ${task.title}</span>
+        </div>
+        <div class="day-body">
+            <div class="day-task">${escapedInstructions}</div>
+            <div class="day-response">${escapedResponse}</div>
+        </div>
+    </div>`;
                 }
             });
 
             if (!hasContent) {
-                content += 'No responses saved yet. Start writing your reflections!\n';
+                htmlContent += '<div class="no-entries">No responses saved yet. Start writing your reflections!</div>';
             }
 
-            content += '\n═══════════════════════════════════════════════════════\n';
-            content += '   🌟 Keep learning, keep reflecting, keep growing! 🌟\n';
-            content += '═══════════════════════════════════════════════════════\n';
+            // Add footer
+            htmlContent += `
+    <div class="pdf-footer">
+        <p class="motivation">🌟 Keep learning, keep reflecting, keep growing! 🌟</p>
+        <p>Generated on ${exportDate} | 31 Days of English, Reflection & Holiday Magic</p>
+    </div>
+</body>
+</html>`;
 
-            // Create and download file
-            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `My_Advent_Journal_${new Date().toISOString().split('T')[0]}.txt`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-
-            showToast('📥 Journal exported successfully!');
+            // Open new window and print to PDF
+            const printWindow = window.open('', '_blank');
+            if (printWindow) {
+                printWindow.document.write(htmlContent);
+                printWindow.document.close();
+                // Wait for content to load then trigger print
+                printWindow.onload = function() {
+                    setTimeout(() => {
+                        printWindow.print();
+                    }, 500);
+                };
+                showToast('📄 PDF export ready! Choose "Save as PDF" in the print dialog.');
+            } else {
+                // Fallback: if popup blocked, use the hidden print area approach
+                const printArea = document.getElementById('printArea');
+                printArea.style.display = 'block';
+                printArea.innerHTML = htmlContent;
+                setTimeout(() => {
+                    window.print();
+                    printArea.style.display = 'none';
+                    printArea.innerHTML = '';
+                }, 300);
+                showToast('📄 PDF export ready! Choose "Save as PDF" in the print dialog.');
+            }
         }
 
         function countCompleted() {
@@ -1345,6 +1682,11 @@
            EVENT LISTENERS
            ============================================ */
         function setupEventListeners() {
+            // Student name - save on input
+            document.getElementById('studentName').addEventListener('input', (e) => {
+                saveStudentName(e.target.value);
+            });
+
             // Mode toggle
             document.getElementById('modeSwitch').addEventListener('change', toggleMode);
 
